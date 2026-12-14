@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires jira-stream and a config created by `jira-stream login`. Monitoring stops when the agent session ends.
 metadata:
   author: Roy Hermens
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Ticket Watch
@@ -41,11 +41,12 @@ If the file is missing, ask the user to run `! jira-stream login`. Do not read, 
 
 Another session may already watch this worktree's ticket through a socket. Reuse it instead of starting a second watcher.
 
-1. Resolve the worktree name with `basename "$(git rev-parse --show-toplevel)"`.
-2. Check for the socket with `test -S /tmp/<worktree-name>-jira-stream.sock`.
-3. If the socket exists, connect with `nc -U /tmp/<worktree-name>-jira-stream.sock`.
-4. If the connection fails, treat the socket as stale and start a watcher.
-5. If no replayed event's `key` matches `KEY`, disconnect and start a watcher.
+1. Try `WT_JIRA_SOCKET` first if it is set.
+2. If it is unusable, resolve the worktree name with `basename "$(git rev-parse --show-toplevel)"`.
+3. Try `/tmp/<worktree-name>-jira-stream.sock` if you have not tried that path.
+4. For each candidate, check `test -S "$socket"` before connecting with `nc -U "$socket"`.
+5. If the connection fails or no replayed event's `key` matches `KEY`, close the connection.
+6. If neither candidate works, start a watcher.
 
 The socket replays all events since watcher startup, then streams live events. Apply the same baseline rules as for stdout.
 

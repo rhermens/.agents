@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires github-stream, authenticated GitHub CLI (`gh`), and a local checkout whose `origin` is the PR's base repository. github-stream requires GITHUB_TOKEN; it does not reuse gh authentication automatically. Monitoring stops when the agent session ends.
 metadata:
   author: Roy Hermens
-  version: "2.2.0"
+  version: "2.3.0"
 ---
 
 # PR Watch
@@ -44,26 +44,18 @@ If no checkout matches, ask for one. Do not change remotes or worktree files wit
 
 Another session may already run `github-stream` with `--socket` for this worktree. Reuse it instead of starting a second watcher.
 
-1. Resolve the worktree name:
+1. Try `WT_GITHUB_SOCKET` first if it is set.
+2. If it is unusable, resolve the worktree name:
 
    ```bash
    basename "$(git -C /path/to/repository rev-parse --show-toplevel)"
    ```
 
-2. Check for the socket at `/tmp/<worktree-name>-github-stream.sock`:
-
-   ```bash
-   test -S /tmp/<worktree-name>-github-stream.sock
-   ```
-
-3. If the socket exists, connect to it:
-
-   ```bash
-   nc -U /tmp/<worktree-name>-github-stream.sock
-   ```
-
-4. If the connection fails, treat the socket as stale and start a watcher.
-5. If the first `pull_request` event's `number` differs from `PR_NUMBER`, disconnect and start a watcher.
+3. Try `/tmp/<worktree-name>-github-stream.sock` if you have not tried that path.
+4. For each candidate, check `test -S "$socket"` before connecting with `nc -U "$socket"`.
+5. Verify the first `pull_request` event's `data.number` and `data.base.repo.full_name` against the requested PR.
+6. If the connection fails or the replay does not match, close the connection.
+7. If neither candidate works, start a watcher.
 
 The socket replays all events since watcher startup, then streams live events. Apply the same baseline and deduplication rules as stdout.
 
