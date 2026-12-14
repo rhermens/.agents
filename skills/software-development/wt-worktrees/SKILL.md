@@ -122,6 +122,8 @@ Report:
 
 Use native Git commands because `wt` does not provide cleanup commands.
 
+To find and remove several stale worktrees, use the `worktree-cleanup` skill.
+
 After explicit authorization, inspect before removal:
 
 ```sh
