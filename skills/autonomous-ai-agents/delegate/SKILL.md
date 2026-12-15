@@ -2,7 +2,7 @@
 name: delegate
 description: Hand a task to a coding agent running in another tmux session, such as a ticket worktree session. Use when asked to delegate, forward, or send work to tmux session DR-XXXX or another named session.
 license: MIT
-compatibility: Requires tmux and bash. Detects Claude Code, Codex, OpenCode, Pi, Cursor Agent, Gemini, Aider, and Hermes panes.
+compatibility: Requires tmux and bash. Detects Claude Code, Codex, OpenCode, Pi, Cursor Agent, Gemini, Aider, Hermes, and Antigravity panes.
 metadata:
   author: Roy Hermens
   version: "1.0.0"

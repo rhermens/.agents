@@ -7,7 +7,7 @@
 set -euo pipefail
 
 query="${1:?usage: find-agent.sh <query>}"
-agents_re='^(claude|\.claude-wrapped|codex|opencode|pi|agent|cursor-agent|gemini|aider|hermes)$'
+agents_re='^(claude|\.claude-wrapped|codex|opencode|pi|agent|cursor-agent|gemini|aider|hermes|agy)$'
 q=$(printf '%s' "$query" | tr '[:upper:]' '[:lower:]')
 
 tmux list-panes -a -F '#{pane_id}	#{session_name}	#{window_index}	#{pane_tty}	#{pane_current_path}' |
