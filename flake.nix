@@ -1,9 +1,12 @@
 {
   description = "Agent skills and configuration";
 
+  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+
   outputs =
-    { self }:
+    { self, nixpkgs }:
     let
+      inherit (nixpkgs) lib;
       skillsRoot = self.outPath + "/skills";
       directories =
         path:
@@ -35,6 +38,23 @@
             )
         )
       ) { } (directories skillsRoot);
+
+      packages = lib.genAttrs lib.systems.flakeExposed (
+        system:
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        {
+          flat-skills = pkgs.runCommandLocal "flat-agent-skills" { } ''
+            mkdir -p "$out"
+            ${lib.concatStringsSep "\n" (
+              lib.mapAttrsToList (name: path: ''
+                ln -s -- ${lib.escapeShellArg path} "$out"/${lib.escapeShellArg name}
+              '') self.flatSkills
+            )}
+          '';
+        }
+      );
 
       homeManagerModules.default = {
         home.file.".agents".source = self.outPath;

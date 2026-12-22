@@ -1,7 +1,7 @@
 # Agent configuration
 
 This flake exports a Home Manager module that links the repository to
-`~/.agents` and a `flatSkills` output. It has no external flake inputs.
+`~/.agents` and a `flat-skills` package that builds a flat skills directory.
 
 ## Home Manager integration
 
@@ -29,11 +29,15 @@ path with its managed symlink.
 
 ## Flat skills
 
-`flatSkills` maps skill names to their Nix store directory paths. It includes
-skills directly under `skills/` and skills one level below a category.
+Build the directory with `nix build .#flat-skills`. The result contains one
+link per skill, so each manifest is at `result/<skill>/SKILL.md`.
 
-Use the output in configurations that accept a skill map, such as:
+Use the directory path for Home Manager options that accept a skills directory:
 
 ```nix
-programs.antigravity-cli.skills = inputs.agents.flatSkills;
+programs.antigravity-cli.skills =
+  inputs.agents.packages.${pkgs.stdenv.hostPlatform.system}.flat-skills.outPath;
 ```
+
+If your flake already uses `nixpkgs`, set
+`inputs.agents.inputs.nixpkgs.follows = "nixpkgs";` to reuse it.
