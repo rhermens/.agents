@@ -1,11 +1,11 @@
 ---
 name: worktree-cleanup
-description: Find stale Git worktrees, such as those in ~/.worktrees without an open tmux session, and remove them with their merged branches after approval. Use when asked to clean up, prune, or remove worktrees. Use wt-worktrees instead to create or configure worktrees.
+description: Find stale Git worktrees, such as those in ~/.worktrees without an open tmux session, and remove them with their merged branches after approval. Use when asked to clean up, prune, or remove worktrees. Use the worktrees skill instead to create or configure worktrees.
 license: MIT
 compatibility: Requires bash, Git 2.31+, and awk. tmux matching requires tmux. Pull request state requires an authenticated GitHub CLI (`gh`).
 metadata:
   author: Roy Hermens
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Worktree Cleanup

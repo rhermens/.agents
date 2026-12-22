@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires tmux and bash. Detects Claude Code, Codex, OpenCode, Pi, Cursor Agent, Gemini, Aider, Hermes, and Antigravity panes.
 metadata:
   author: Roy Hermens
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 
 # Delegate
@@ -14,14 +14,14 @@ Send a self-contained task to the agent running in another tmux session.
 
 ## Session layout
 
-`wt` creates one tmux session per worktree:
+Worktree setup can call `tmuxl` to create a session. The usual layout is:
 
-- **Session name:** `<branch> (<repository>)`, for example `DR-8405 (dr-server-v2)`.
+- **Session name:** `<branch> (<repository>)` or `<branch> (<repository>) - <ticket title>`.
 - **Working directory:** `~/.worktrees/<branch>`.
-- **Windows:** `0` shell, `1` shell or dev server, `2` `nvim`, `3` shell, `4` agent.
+- **Windows:** `0` watchers or a shell, `1` shell, `2` `nvim`, `3` shell, `4` Pi.
 - **Main checkouts:** Sessions such as `dr-server-v2` hold the main checkout, not a ticket.
 
-The agent window is usually `4`. Detect it by process; the user can start an agent in any window.
+Use the actual pane path and process to verify the target. For session setup, use [session-management](../../software-development/session-management/SKILL.md).
 
 ## Workflow
 
@@ -56,7 +56,7 @@ The agent window is usually `4`. Detect it by process; the user can start an age
 
    The script pastes with bracketed paste, so multi-line messages stay one prompt. It enters insert mode if a vim-mode prompt shows `-- NORMAL --`.
 
-6. **Verify delivery.** Wait about two seconds. Run `tmux capture-pane -p -t <pane_id> | tail -n 30`. Confirm the agent started working or queued the message. If the text sits unsubmitted in the input box, run `tmux send-keys -t <pane_id> Enter` once.
+6. **Delivery verification.** Wait about two seconds. Run `tmux capture-pane -p -t <pane_id> | tail -n 30`. Confirm the agent started working or queued the message. If the text sits unsubmitted in the input box, run `tmux send-keys -t <pane_id> Enter` once.
 
 ## Hazards
 
