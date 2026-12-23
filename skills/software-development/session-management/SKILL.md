@@ -19,6 +19,7 @@ Use `tmuxl` to create sessions and configure their layout. Use `tmux` to inspect
 3. Confirm the starting directory and session name. For a worktree session, verify the repository and branch.
 4. Check the same tmux server for the exact session name. If the session exists, reuse it only if its directory matches. If it does not match, ask before proceeding.
 5. If the session is missing, launch it with `tmuxl`. If worktree setup already calls `tmuxl`, verify its result instead of launching a second time.
+6. If asked to start a session and give it a task, send the prompt to the agent pane opened by `tmuxl`. Use a different agent only if the user names one.
 
 ## Verification
 

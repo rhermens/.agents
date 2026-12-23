@@ -6,8 +6,6 @@ metadata:
   version: "1.0.0"
   author: "Hermes Agent"
   platforms: "linux, macos"
-  hermes.tags: "nix, home-manager, systemd, services"
-  hermes.category: "devops"
 ---
 
 # Nix User Services Skill

@@ -6,8 +6,6 @@ metadata:
   version: "1.4.0"
   author: "Hermes Agent (adapted from obra/superpowers)"
   platforms: "linux, macos, windows"
-  hermes.tags: "testing, tdd, development, quality, red-green-refactor"
-  hermes.related_skills: "systematic-debugging, plan, subagent-driven-development"
 ---
 
 # Test-Driven Development (TDD)

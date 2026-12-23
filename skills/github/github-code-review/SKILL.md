@@ -6,8 +6,6 @@ metadata:
   version: "2.1.0"
   author: "Hermes Agent"
   platforms: "linux, macos, windows"
-  hermes.tags: "GitHub, Pull-Requests, Git, Code-Acquisition"
-  hermes.related_skills: "github-cli, review"
 ---
 
 # GitHub Code Review Acquisition

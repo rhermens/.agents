@@ -5,8 +5,6 @@ license: MIT
 metadata:
   version: "1.0.0"
   author: "Hermes Agent"
-  hermes.tags: "nix, home-manager, dotfiles, neovim, developer-tools, cli-tools, recommendations"
-  hermes.related_skills: "nix-dependency-management"
 ---
 
 # Nix Toolset Audit

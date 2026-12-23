@@ -6,8 +6,6 @@ metadata:
   version: "1.2.0"
   author: "Hermes Agent (adapted from obra/superpowers)"
   platforms: "linux, macos, windows"
-  hermes.tags: "debugging, troubleshooting, problem-solving, root-cause, investigation"
-  hermes.related_skills: "test-driven-development, plan, subagent-driven-development"
 ---
 
 # Systematic Debugging

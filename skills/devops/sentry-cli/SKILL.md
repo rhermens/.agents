@@ -6,8 +6,6 @@ metadata:
   version: "1.0.0"
   author: "Hermes Agent"
   platforms: "linux, macos, windows"
-  hermes.tags: "sentry, sentry-cli, releases, sourcemaps, ci, deploys, observability"
-  hermes.related_skills: "github-cli, github-pr-workflow, build"
 ---
 
 # Sentry CLI Usage
